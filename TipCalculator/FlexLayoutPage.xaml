@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:TipPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:local="clr-namespace:TipCalculator"
+                   x:Class="TipCalculator.FlexLayoutPage"
+                   Title="FlexLayout">
+
+    <ScrollView>
+        <FlexLayout Direction="Column" Padding="40" AlignItems="Stretch">
+
+            <Label Text="Калькулятор чайових — FlexLayout"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,15" />
+
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center" Margin="0,5">
+                <Label Text="Bill" VerticalTextAlignment="Center" />
+                <Entry x:Name="billInput"
+                       Placeholder="Enter Amount"
+                       Keyboard="Numeric"
+                       TextChanged="OnBillChanged"
+                       FlexLayout.Grow="1"
+                       Margin="10,0,0,0" />
+            </FlexLayout>
+
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center" Margin="0,5">
+                <Label Text="Tip" />
+                <Label x:Name="tipOutput" Text="0.00" />
+            </FlexLayout>
+
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center" Margin="0,5">
+                <Label Text="Total" />
+                <Label x:Name="totalOutput" Text="0.00" />
+            </FlexLayout>
+
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center" Margin="0,5">
+                <Label Text="Tip Percentage" />
+                <Label x:Name="tipPercent" Text="15%" />
+            </FlexLayout>
+
+            <Slider x:Name="tipPercentSlider"
+                    Minimum="0" Maximum="100" Value="15"
+                    ValueChanged="OnSliderChanged"
+                    Margin="0,10" />
+
+    
+            <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
+                <Button Text="15%" Clicked="OnNormalTip" FlexLayout.Basis="45%" Margin="0,5" />
+                <Button Text="20%" Clicked="OnGenerousTip" FlexLayout.Basis="45%" Margin="0,5" />
+                <Button Text="Round Down" Clicked="OnRoundDown" FlexLayout.Basis="45%" Margin="0,5" />
+                <Button Text="Round Up" Clicked="OnRoundUp" FlexLayout.Basis="45%" Margin="0,5" />
+            </FlexLayout>
+
+        </FlexLayout>
+    </ScrollView>
+
+</local:TipPageBase>

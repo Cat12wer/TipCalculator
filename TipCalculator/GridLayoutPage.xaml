@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:TipPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:local="clr-namespace:TipCalculator"
+                   x:Class="TipCalculator.GridLayoutPage"
+                   Title="Grid">
+
+    <ScrollView>
+        <Grid Padding="40"
+              RowSpacing="15"
+              ColumnSpacing="10"
+              RowDefinitions="Auto, Auto, Auto, Auto, *, Auto, Auto"
+              ColumnDefinitions="Auto, *">
+
+            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                   Text="Калькулятор чайових — Grid"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Grid.Row="1" Grid.Column="0" Text="Bill" VerticalOptions="Center" />
+            <Entry Grid.Row="1" Grid.Column="1"
+                   x:Name="billInput"
+                   Placeholder="Enter Amount"
+                   Keyboard="Numeric"
+                   TextChanged="OnBillChanged" />
+
+            <Label Grid.Row="2" Grid.Column="0" Text="Tip" />
+            <Label Grid.Row="2" Grid.Column="1" x:Name="tipOutput" Text="0.00" />
+
+            <Label Grid.Row="3" Grid.Column="0" Text="Total" />
+            <Label Grid.Row="3" Grid.Column="1" x:Name="totalOutput" Text="0.00" />
+
+            <Label Grid.Row="4" Grid.Column="0" Text="Tip Percentage" VerticalOptions="End" />
+            <Label Grid.Row="4" Grid.Column="1" x:Name="tipPercent" Text="15%" VerticalOptions="End" />
+
+            <Slider Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+                    x:Name="tipPercentSlider"
+                    Minimum="0" Maximum="100" Value="15"
+                    ValueChanged="OnSliderChanged" />
+
+            <Grid Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
+                  RowSpacing="10" ColumnSpacing="10"
+                  RowDefinitions="Auto, Auto"
+                  ColumnDefinitions="*, *">
+                <Button Grid.Row="0" Grid.Column="0" Text="15%" Clicked="OnNormalTip" />
+                <Button Grid.Row="0" Grid.Column="1" Text="20%" Clicked="OnGenerousTip" />
+                <Button Grid.Row="1" Grid.Column="0" Text="Round Down" Clicked="OnRoundDown" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Round Up" Clicked="OnRoundUp" />
+            </Grid>
+
+        </Grid>
+    </ScrollView>
+
+</local:TipPageBase>

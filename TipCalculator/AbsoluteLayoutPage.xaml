@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:TipPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:local="clr-namespace:TipCalculator"
+                   x:Class="TipCalculator.AbsoluteLayoutPage"
+                   Title="AbsoluteLayout">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="40,20" Spacing="10">
+
+            <Label Text="Калькулятор чайових — AbsoluteLayout"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <AbsoluteLayout HeightRequest="400">
+
+                <Label Text="Bill"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="0, 0, 0.4, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+                <Entry x:Name="billInput"
+                       Placeholder="Enter Amount"
+                       Keyboard="Numeric"
+                       TextChanged="OnBillChanged"
+                       AbsoluteLayout.LayoutBounds="1, 0, 0.55, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+
+                <Label Text="Tip"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="0, 54, 0.4, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+                <Label x:Name="tipOutput" Text="0.00"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="1, 54, 0.55, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+
+                <Label Text="Total"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="0, 108, 0.4, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+                <Label x:Name="totalOutput" Text="0.00"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="1, 108, 0.55, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+
+                <Label Text="Tip Percentage"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="0, 162, 0.6, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+                <Label x:Name="tipPercent" Text="15%"
+                       VerticalTextAlignment="Center"
+                       AbsoluteLayout.LayoutBounds="1, 162, 0.35, 44"
+                       AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+
+                <Slider x:Name="tipPercentSlider"
+                        Minimum="0" Maximum="100" Value="15"
+                        ValueChanged="OnSliderChanged"
+                        AbsoluteLayout.LayoutBounds="0, 216, 1.0, 44"
+                        AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+
+                <Button Text="15%" Clicked="OnNormalTip"
+                        AbsoluteLayout.LayoutBounds="0, 276, 0.47, 44"
+                        AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+                <Button Text="20%" Clicked="OnGenerousTip"
+                        AbsoluteLayout.LayoutBounds="1, 276, 0.47, 44"
+                        AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+
+                <Button Text="Round Down" Clicked="OnRoundDown"
+                        AbsoluteLayout.LayoutBounds="0, 336, 0.47, 44"
+                        AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+                <Button Text="Round Up" Clicked="OnRoundUp"
+                        AbsoluteLayout.LayoutBounds="1, 336, 0.47, 44"
+                        AbsoluteLayout.LayoutFlags="XProportional, WidthProportional" />
+            </AbsoluteLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</local:TipPageBase>
